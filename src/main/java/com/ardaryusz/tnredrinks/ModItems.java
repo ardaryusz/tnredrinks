@@ -1,16 +1,12 @@
 package com.ardaryusz.tnredrinks;
 
 import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ConsumableComponents;
 import net.minecraft.component.type.PotionContentsComponent;
-import net.minecraft.component.type.UseRemainderComponent;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.item.PotionItem;
 import net.minecraft.potion.Potions;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
 import java.util.function.Function;
@@ -19,11 +15,8 @@ public final class ModItems {
     private ModItems() {}
 
     private static Item register(String path, Function<Item.Settings, Item> factory, Item.Settings settings) {
-        RegistryKey<Item> key = RegistryKey.of(
-                RegistryKeys.ITEM,
-                Identifier.of(TotallyNotRealEnergyDrinks.MOD_ID, path)
-        );
-        return Items.register(key, factory, settings);
+        Identifier id = Identifier.of(TotallyNotRealEnergyDrinks.MOD_ID, path);
+        return Registry.register(Registries.ITEM, id, factory.apply(settings));
     }
 
     public static final Item EMPTY_CAN = register(
@@ -34,15 +27,11 @@ public final class ModItems {
 
     public static final Item WATER_CAN = register(
             "water_can",
-            settings -> new WaterCanItem(settings),
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    // make it actually drinkable
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
-                    // default contents (water) so /give works nicely
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    // after drinking, give back the empty can
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static final Item ZEPZI_CAN = register(
@@ -50,11 +39,8 @@ public final class ModItems {
             PotionItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
-                    // default contents = water (so it behaves as the base for brewing)
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    // after drinking, return the empty can
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static final Item FANTASTIC_CAN = register(
@@ -62,9 +48,8 @@ public final class ModItems {
             PotionItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static final Item SPIRIT_CAN = register(
@@ -72,9 +57,8 @@ public final class ModItems {
             PotionItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static final Item REDCOW_CAN = register(
@@ -82,9 +66,8 @@ public final class ModItems {
             PotionItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static final Item MONSTROSITY_CAN = register(
@@ -92,9 +75,8 @@ public final class ModItems {
             PotionItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static final Item MONSTROSITYWHITE_CAN = register(
@@ -102,9 +84,8 @@ public final class ModItems {
             PotionItem::new,
             new Item.Settings()
                     .maxCount(16)
-                    .component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
+                    .recipeRemainder(EMPTY_CAN)
                     .component(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER))
-                    .component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(new ItemStack(EMPTY_CAN)))
     );
 
     public static void init() {
