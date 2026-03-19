@@ -3,7 +3,6 @@ package com.ardaryusz.tnredrinks;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.item.Item;
-import net.minecraft.item.PotionItem;
 import net.minecraft.potion.Potions;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -36,7 +35,7 @@ public final class ModItems {
 
     public static final Item ZEPZI_CAN = register(
             "zepzi_can",
-            PotionItem::new,
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
                     .recipeRemainder(EMPTY_CAN)
@@ -45,7 +44,7 @@ public final class ModItems {
 
     public static final Item FANTASTIC_CAN = register(
             "fantastic_can",
-            PotionItem::new,
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
                     .recipeRemainder(EMPTY_CAN)
@@ -54,7 +53,7 @@ public final class ModItems {
 
     public static final Item SPIRIT_CAN = register(
             "spirit_can",
-            PotionItem::new,
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
                     .recipeRemainder(EMPTY_CAN)
@@ -63,7 +62,7 @@ public final class ModItems {
 
     public static final Item REDCOW_CAN = register(
             "redcow_can",
-            PotionItem::new,
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
                     .recipeRemainder(EMPTY_CAN)
@@ -72,7 +71,7 @@ public final class ModItems {
 
     public static final Item MONSTROSITY_CAN = register(
             "monstrosity_can",
-            PotionItem::new,
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
                     .recipeRemainder(EMPTY_CAN)
@@ -81,7 +80,7 @@ public final class ModItems {
 
     public static final Item MONSTROSITYWHITE_CAN = register(
             "monstrositywhite_can",
-            PotionItem::new,
+            WaterCanItem::new,
             new Item.Settings()
                     .maxCount(16)
                     .recipeRemainder(EMPTY_CAN)
