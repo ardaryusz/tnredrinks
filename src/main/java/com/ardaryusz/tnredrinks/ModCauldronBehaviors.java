@@ -29,7 +29,7 @@ public final class ModCauldronBehaviors {
             PlayerEntity player, Hand hand, ItemStack stack
     ) {
         if (stack.isEmpty()) {
-            return ItemActionResult.PASS;
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (world.isClient) {
