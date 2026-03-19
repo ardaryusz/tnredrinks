@@ -10,8 +10,8 @@ import net.minecraft.item.ItemUsage;
 import net.minecraft.potion.Potions;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -24,16 +24,16 @@ public final class ModCauldronBehaviors {
                 .put(ModItems.EMPTY_CAN, ModCauldronBehaviors::fillEmptyCanFromWaterCauldron);
     }
 
-    private static ActionResult fillEmptyCanFromWaterCauldron(
+    private static ItemActionResult fillEmptyCanFromWaterCauldron(
             BlockState state, World world, BlockPos pos,
             PlayerEntity player, Hand hand, ItemStack stack
     ) {
         if (stack.isEmpty()) {
-            return ActionResult.PASS;
+            return ItemActionResult.PASS;
         }
 
         if (world.isClient) {
-            return ActionResult.SUCCESS;
+            return ItemActionResult.SUCCESS;
         }
 
         // Create one filled can (with water potion contents)
@@ -51,6 +51,6 @@ public final class ModCauldronBehaviors {
                 1.0f, 1.0f
         );
 
-        return ActionResult.SUCCESS;
+        return ItemActionResult.SUCCESS;
     }
 }
